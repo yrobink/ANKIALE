@@ -107,7 +107,7 @@ class AbstractModel:##{{{
         return law.coef_
     ##}}}
     
-    def init_stan( self, force_compile: bool = False, istan_path: str | Path | None = None, ostan_path = str | Path | None ) -> stan.CmdStanModel:##{{{
+    def init_stan( self, force_compile: bool = False, istan_path: str | Path | None = None, ostan_path: str | Path | None = None) -> stan.CmdStanModel:##{{{
         
         ## Paths
         if istan_path is None:
@@ -151,7 +151,7 @@ class AbstractModel:##{{{
         return draw
     ##}}}
     
-    def _fit_bayesian_STAN( self , Y: np.ndarray , X: np.ndarray , prior: PriorType , n_mcmc_drawn: int , tmp: str, istan_path: str | Path | None = None, ostan_path = str | Path | None ) -> np.ndarray:##{{{
+    def _fit_bayesian_STAN( self , Y: np.ndarray , X: np.ndarray , prior: PriorType , n_mcmc_drawn: int , tmp: str, istan_path: str | Path | None = None, ostan_path: str | Path | None = None ) -> np.ndarray:##{{{
         YY,XX = self._map_stanpar(Y,X)
         show_console = False
         
@@ -202,7 +202,7 @@ class AbstractModel:##{{{
         return draw
     ##}}}
     
-    def fit_bayesian( self , Y: np.ndarray , X: np.ndarray , prior: PriorType , n_mcmc_drawn: int , use_STAN: bool , tmp: str , n_try: int = 5, istan_path: str | Path | None = None, ostan_path = str | Path | None  ) -> np.ndarray:##{{{
+    def fit_bayesian( self , Y: np.ndarray , X: np.ndarray , prior: PriorType , n_mcmc_drawn: int , use_STAN: bool , tmp: str , n_try: int = 5, istan_path: str | Path | None = None, ostan_path: str | Path | None = None  ) -> np.ndarray:##{{{
         if use_STAN:
             draw = self._fit_bayesian_STAN( Y , X , prior , n_mcmc_drawn, tmp, istan_path = istan_path, ostan_path = ostan_path )
         else:
